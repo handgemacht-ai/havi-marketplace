@@ -1,0 +1,21 @@
+{
+  "name": "havi",
+  "owner": {
+    "name": "handgemacht-ai",
+    "url": "https://github.com/handgemacht-ai"
+  },
+  "metadata": {
+    "description": "HAVI setup and annotation workflow for outside users.",
+    "version": "0.2.2"
+  },
+  "plugins": [
+    {
+      "name": "havi",
+      "source": "./plugins/havi",
+      "description": "Connect Claude Code to HAVI for visual annotation review and setup guidance.",
+      "keywords": ["annotation", "visual-qa", "setup", "workspace"],
+      "category": "developer-tools",
+      "homepage": "https://github.com/handgemacht-ai/havi-marketplace"
+    }
+  ]
+}

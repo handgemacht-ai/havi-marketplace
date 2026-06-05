@@ -1,0 +1,56 @@
+# HAVI Marketplace Staging Root
+
+This directory is the source for a public `handgemacht-ai/havi-marketplace`
+repository. It keeps outside-user marketplace metadata separate from the private
+HAVI application repository.
+
+## User Install Commands
+
+Claude Code:
+
+```bash
+claude plugin marketplace add handgemacht-ai/havi-marketplace
+claude plugin install havi@havi
+```
+
+Inside Claude Code, the same flow is:
+
+```text
+/plugin marketplace add handgemacht-ai/havi-marketplace
+/plugin install havi@havi
+```
+
+Codex:
+
+```bash
+codex plugin marketplace add handgemacht-ai/havi-marketplace
+codex plugin add havi@havi
+```
+
+## Public Repository Layout
+
+```text
+.
+|-- .agents/plugins/marketplace.json
+|-- .claude-plugin/marketplace.json
+`-- plugins/havi/
+    |-- .claude-plugin/plugin.json
+    |-- .codex-plugin/plugin.json
+    |-- .mcp.json
+    |-- README.md
+    `-- skills/havi-setup/SKILL.md
+```
+
+The public repository must contain only marketplace metadata, public plugin
+package files, and public setup docs. Do not publish private source code,
+internal credentials, raw user tokens, or install URLs that depend on the
+private `handgemacht-ai/havi` repository.
+
+## Release Notes
+
+- The staged package uses `./plugins/havi` as the plugin source for both Claude
+  Code and Codex.
+- Public binary/download URLs are not hardcoded here. Add them only after the
+  release artifact is public.
+- Account linking should happen through HAVI login and workspace confirmation,
+  not through dashboard copy that shows a long-lived token.
