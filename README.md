@@ -33,10 +33,15 @@ codex plugin add havi@havi
 .
 |-- .agents/plugins/marketplace.json
 |-- .claude-plugin/marketplace.json
+|-- install.sh
 `-- plugins/havi/
+    |-- bin/havi-setup
     |-- .claude-plugin/plugin.json
     |-- .codex-plugin/plugin.json
     |-- .mcp.json
+    |-- hooks/hooks.json
+    |-- hooks/collect-env.sh
+    |-- hooks/ensure-server.sh
     |-- README.md
     `-- skills/havi-setup/SKILL.md
 ```
@@ -50,7 +55,6 @@ private `handgemacht-ai/havi` repository.
 
 - The staged package uses `./plugins/havi` as the plugin source for both Claude
   Code and Codex.
-- Public binary/download URLs are not hardcoded here. Add them only after the
-  release artifact is public.
+- Public binary downloads use releases from this public marketplace repository.
 - Account linking should happen through HAVI login and workspace confirmation,
   not through dashboard copy that shows a long-lived token.

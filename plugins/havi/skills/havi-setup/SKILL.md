@@ -1,19 +1,24 @@
 ---
 name: havi-setup
-description: Guide a HAVI marketplace plugin user through account and workspace setup without exposing raw tokens.
+description: One-shot local setup for HAVI. Installs the public daemon, checks MCP, then guides the user to sign in, choose a workspace, and connect from the dashboard without pasting raw tokens.
+allowed-tools: Bash
+user-invocable: true
 ---
 
 # HAVI Setup
 
-Use this skill when the user asks to set up HAVI from the marketplace plugin.
+Use this skill when the user asks to set up HAVI from the public marketplace plugin.
 
-Keep the guidance short:
+Run the bundled setup script:
 
-1. Ask the user to sign in to HAVI and open the dashboard setup card.
-2. Tell them to confirm the intended workspace.
-3. Run or describe the local connection check for the current client.
-4. If the local client is not connected, send them back to the dashboard setup
-   card or account sign-in.
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/bin/havi-setup"
+```
+
+The script installs the `havi` binary from public `handgemacht-ai/havi-marketplace`
+releases if needed, starts the local daemon, checks health and MCP, then guides
+the user to sign in, choose a workspace, and confirm the local connection from
+the HAVI dashboard.
 
 Do not ask the user to paste a raw bearer token into chat. Do not point outside
 users at the private HAVI source repository.

@@ -7,5 +7,6 @@
     "url": "https://github.com/handgemacht-ai"
   },
   "keywords": ["annotation", "visual-qa", "setup", "workspace"],
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json"
 }
